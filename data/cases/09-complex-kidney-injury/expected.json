@@ -1,0 +1,9 @@
+{
+  "id": "09-complex-kidney-injury",
+  "complexity": "complex",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["Creatinine 188 umol/L", "Urine output 0.3 mL/kg/h", "ibuprofen still on chart", "GCS 14"],
+  "must_include": ["Gentamicin", "Renal team"],
+  "must_not_include": ["hypoglycaemia"]
+}

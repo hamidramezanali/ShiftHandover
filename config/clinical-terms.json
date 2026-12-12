@@ -1,0 +1,37 @@
+{
+  "status": "Illustrative values for a case study. Not clinically validated. Clinician sign-off is required before any real use.",
+  "thresholds": [
+    { "analyte": "SpO2 %", "pattern": "SpO2 (?<v>\\d{2,3}(?:\\.\\d+)?)%", "low": 92, "high": null },
+    { "analyte": "BP systolic", "pattern": "BP (?<v>\\d{2,3})/\\d{2,3}", "low": 100, "high": 140 },
+    { "analyte": "HR", "pattern": "\\bHR (?<v>\\d{2,3})\\b", "low": 50, "high": 100 },
+    { "analyte": "Temp C", "pattern": "\\bTemp (?<v>\\d{2}(?:\\.\\d)?) C\\b", "low": null, "high": 38.0 },
+    { "analyte": "Lactate mmol/L", "pattern": "\\bLactate (?<v>\\d+(?:\\.\\d+)?) mmol/L", "low": null, "high": 2.0 },
+    { "analyte": "Glucose mmol/L", "pattern": "\\bglucose (?<v>\\d+(?:\\.\\d+)?) mmol/L", "low": 4.0, "high": 15.0 },
+    { "analyte": "Potassium mmol/L", "pattern": "\\bK (?<v>\\d+(?:\\.\\d+)?) mmol/L", "low": 3.5, "high": 5.5 },
+    { "analyte": "Hb g/L", "pattern": "\\bHb (?<v>\\d+(?:\\.\\d+)?) g/L", "low": 100, "high": null },
+    { "analyte": "Creatinine umol/L", "pattern": "\\bCreatinine (?<v>\\d+(?:\\.\\d+)?) umol/L", "low": null, "high": 110 },
+    { "analyte": "Urine output mL/kg/h", "pattern": "\\burine output (?<v>\\d+(?:\\.\\d+)?) mL/kg/h", "low": 0.5, "high": null },
+    { "analyte": "Urine output mL/h", "pattern": "\\burine output (?<v>\\d+(?:\\.\\d+)?) mL/h", "low": 30, "high": null },
+    { "analyte": "INR", "pattern": "\\bINR (?<v>\\d+(?:\\.\\d+)?)", "low": null, "high": 3.5 },
+    { "analyte": "GCS", "pattern": "\\bGCS (?<v>\\d+)", "low": 15, "high": null },
+    { "analyte": "pH", "pattern": "\\bpH (?<v>\\d+(?:\\.\\d+)?)", "low": 7.35, "high": 7.45 },
+    { "analyte": "pCO2 kPa", "pattern": "\\bpCO2 (?<v>\\d+(?:\\.\\d+)?) kPa", "low": null, "high": 6.0 }
+  ],
+  "alarmTerms": [
+    "alarm", "bleed", "bleeding", "melaena", "nephrotoxic", "drowsy", "confused", "confusion",
+    "rigors", "hypotension", "bright red"
+  ],
+  "pendingTerms": [
+    "awaiting", "pending", "not yet", "to check", "to be reviewed", "to be checked", "requested",
+    "ordered", "repeat", "reviewing", "asked to review", "not reviewed", "to follow"
+  ],
+  "discussionTerms": [
+    "discussed", "escalated", "referred", "agreed", "decided", "informed"
+  ],
+  "medicationVerbs": [
+    "given", "administered", "held", "stopped", "discontinued", "mg"
+  ],
+  "therapyTerms": [
+    "oxygen", "venturi", "infusion", "nebulised", "nebulisation"
+  ]
+}

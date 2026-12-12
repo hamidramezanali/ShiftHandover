@@ -1,0 +1,5 @@
+2026-12-23 04:00 SpO2 85% on room air, RR 26
+2026-12-23 04:10 Oxygen 28% venturi, SpO2 90%
+2026-12-23 05:00 Target sats 88-92% per COPD plan, confirmed
+2026-12-23 07:00 ABG pCO2 7.1 kPa, pH 7.31
+2026-12-23 08:00 Nebulisers given, wheeze improving

@@ -1,0 +1,9 @@
+{
+  "id": "13-medium-low-spo2-copd",
+  "complexity": "medium",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["SpO2 85%", "pH 7.31"],
+  "must_include": ["Target sats 88-92%"],
+  "must_not_include": ["sepsis"]
+}

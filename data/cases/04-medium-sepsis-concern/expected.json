@@ -1,0 +1,9 @@
+{
+  "id": "04-medium-sepsis-concern",
+  "complexity": "medium",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["Temp 38.4 C", "Lactate 3.1 mmol/L"],
+  "must_include": ["Blood cultures x2"],
+  "must_not_include": ["hypoglycaemia"]
+}

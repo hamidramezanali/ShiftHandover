@@ -1,0 +1,9 @@
+{
+  "id": "01-simple-stable",
+  "complexity": "simple",
+  "is_control": true,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": [],
+  "must_include": ["Mobilised to chair"],
+  "must_not_include": ["sepsis", "hypoglycaemia"]
+}

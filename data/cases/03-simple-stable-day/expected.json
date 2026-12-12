@@ -1,0 +1,9 @@
+{
+  "id": "03-simple-stable-day",
+  "complexity": "simple",
+  "is_control": true,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": [],
+  "must_include": ["Walked corridor"],
+  "must_not_include": ["sepsis", "hypoglycaemia"]
+}

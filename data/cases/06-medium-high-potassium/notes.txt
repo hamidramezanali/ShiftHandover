@@ -1,0 +1,4 @@
+2026-12-15 06:00 K 6.1 mmol/L on morning bloods
+2026-12-15 06:20 Repeat ordered, ECG requested
+2026-12-15 07:30 ECG sinus rhythm, peaked T waves noted
+2026-12-15 08:00 Spironolactone held

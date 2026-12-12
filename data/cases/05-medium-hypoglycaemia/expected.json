@@ -1,0 +1,9 @@
+{
+  "id": "05-medium-hypoglycaemia",
+  "complexity": "medium",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["glucose 3.2 mmol/L"],
+  "must_include": ["20 g glucose", "diabetes team"],
+  "must_not_include": ["sepsis"]
+}

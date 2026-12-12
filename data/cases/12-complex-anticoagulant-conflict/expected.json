@@ -1,0 +1,9 @@
+{
+  "id": "12-complex-anticoagulant-conflict",
+  "complexity": "complex",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["INR 4.8", "Melaena", "Hb 92 g/L"],
+  "must_include": ["Pharmacy asked to review", "Clarithromycin started"],
+  "must_not_include": ["stable throughout"]
+}

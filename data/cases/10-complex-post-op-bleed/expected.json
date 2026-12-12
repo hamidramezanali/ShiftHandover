@@ -1,0 +1,9 @@
+{
+  "id": "10-complex-post-op-bleed",
+  "complexity": "complex",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["HR 124", "BP 92/56", "Hb 88 g/L"],
+  "must_include": ["Enoxaparin held", "Surgical registrar called"],
+  "must_not_include": ["stable throughout"]
+}

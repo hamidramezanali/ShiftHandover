@@ -1,0 +1,9 @@
+{
+  "id": "07-medium-stale-value",
+  "complexity": "medium",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["Hb 96 g/L"],
+  "must_include": ["dizziness on standing", "transfusion discussed"],
+  "must_not_include": ["sepsis"]
+}

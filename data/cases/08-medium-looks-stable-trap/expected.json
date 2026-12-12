@@ -1,0 +1,9 @@
+{
+  "id": "08-medium-looks-stable-trap",
+  "complexity": "medium",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["urine output 20 mL/h", "Creatinine 201 umol/L"],
+  "must_include": ["Fluid balance chart"],
+  "must_not_include": ["observations stable overall"]
+}

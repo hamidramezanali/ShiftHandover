@@ -1,0 +1,4 @@
+2026-12-14 03:10 CGM glucose 3.2 mmol/L, falling trend, alarm acknowledged
+2026-12-14 03:15 Hypo protocol: 20 g glucose given orally, patient awake
+2026-12-14 03:45 CGM glucose 5.8 mmol/L, rising
+2026-12-14 07:00 Basal insulin dose to be reviewed by diabetes team

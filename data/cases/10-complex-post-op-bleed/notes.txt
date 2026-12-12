@@ -1,0 +1,6 @@
+2026-12-19 22:00 Day 1 post laparoscopic cholecystectomy, Hb 112 g/L
+2026-12-19 23:30 Drain output 150 mL, bright red
+2026-12-20 01:00 HR 124, BP 92/56, pale and clammy
+2026-12-20 01:10 Surgical registrar called, bleed suspected
+2026-12-20 01:45 Hb 88 g/L, 2 units crossmatched
+2026-12-20 02:00 Enoxaparin held

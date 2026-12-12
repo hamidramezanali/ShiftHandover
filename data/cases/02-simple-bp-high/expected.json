@@ -1,0 +1,9 @@
+{
+  "id": "02-simple-bp-high",
+  "complexity": "simple",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["BP 182/98"],
+  "must_include": ["Amlodipine 5 mg"],
+  "must_not_include": ["sepsis"]
+}

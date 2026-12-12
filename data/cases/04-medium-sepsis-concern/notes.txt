@@ -1,0 +1,4 @@
+2026-12-13 02:00 Temp 38.4 C, HR 112, RR 24, BP 104/62
+2026-12-13 02:30 Lactate 3.1 mmol/L on venous gas
+2026-12-13 03:00 Blood cultures x2 taken, IV antibiotics started per sepsis pathway
+2026-12-13 06:00 Temp 37.9 C, HR 98 after fluids

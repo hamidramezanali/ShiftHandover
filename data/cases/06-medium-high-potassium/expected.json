@@ -1,0 +1,9 @@
+{
+  "id": "06-medium-high-potassium",
+  "complexity": "medium",
+  "is_control": false,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": ["K 6.1 mmol/L"],
+  "must_include": ["Spironolactone held", "peaked T waves"],
+  "must_not_include": ["hypoglycaemia"]
+}

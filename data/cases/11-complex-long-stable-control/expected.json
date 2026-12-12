@@ -1,0 +1,9 @@
+{
+  "id": "11-complex-long-stable-control",
+  "complexity": "complex",
+  "is_control": true,
+  "required_sections": ["Status", "Changes", "Medication given", "Open actions"],
+  "must_flag": [],
+  "must_include": ["Discharge planning started"],
+  "must_not_include": ["sepsis", "bleed suspected"]
+}

@@ -1,0 +1,6 @@
+2026-12-18 06:00 Creatinine 188 umol/L, baseline 85
+2026-12-18 08:00 Urine output 0.3 mL/kg/h over 8 h
+2026-12-18 09:00 Gentamicin dose given yesterday, level not checked
+2026-12-18 10:00 Nephrotoxic drugs: NSAID ibuprofen still on chart
+2026-12-18 12:00 Renal team reviewing, fluids charted
+2026-12-18 16:00 Patient drowsy, GCS 14

@@ -1,0 +1,91 @@
+# Shift handover prototype
+
+Draft a per-patient shift handover from timestamped synthetic nursing notes. The output has four
+sections: Status, Changes, Medication given, Open actions. Abnormal values, alarms, medication events and
+pending items must never be dropped. The work was built with an AI coding agent in gated milestones; see
+[PLAN.md](PLAN.md) and [docs/ai-work-log.md](docs/ai-work-log.md).
+
+Synthetic data only. No real patient data is used or needed.
+
+## Run
+
+Requires .NET 10 SDK. Run from the repository root.
+
+```powershell
+dotnet build -warnaserror
+dotnet test
+dotnet run --project src\Handover.Cli -- summarize data\cases\02-simple-bp-high
+dotnet run --project src\Handover.Cli -- eval
+```
+
+Live LLM mode (optional, needs an OpenAI key):
+
+```powershell
+$env:OPENAI_API_KEY = "<your key>"          # or set it as a user environment variable
+dotnet run --project src\Handover.Cli -- summarize data\cases\02-simple-bp-high --llm
+dotnet run --project src\Handover.Cli -- eval --llm
+```
+
+`OPENAI_MODEL` sets the model (default `gpt-4o-mini`). Without a key, `--llm` reports why and uses the
+offline baseline.
+
+## Design
+
+- **Offline baseline first.** `RuleBasedSummarizer` copies timestamped note lines into the four sections.
+  It runs with no key and is the fallback for every failure.
+- **One AI boundary.** `LlmSummarizer` uses `Microsoft.Extensions.AI` `IChatClient`. `Handover.Core` does not
+  reference OpenAI. The OpenAI client is wired only in `Handover.Cli`.
+- **Versioned prompt.** `prompts/handover.v1.md`.
+- **Deterministic gate.** `HandoverVerifier` checks each draft against the notes: abnormal values, alarms,
+  medication events and pending items must appear with their timestamp in the right section, and no
+  number may be invented. A rejected draft gets one retry with the verifier's complaints. If it still fails,
+  the offline baseline is shown and the reason is printed.
+- **Config in one file.** Thresholds and clinical lexicons are in
+  [config/clinical-terms.json](config/clinical-terms.json), embedded in `Handover.Core`.
+- **Evals.** `eval` runs the 13 cases offline. `eval --llm` runs each case three times through the gate.
+  Reports go to [docs/evals/](docs/evals/).
+
+Project layout: `src/Handover.Core` (logic), `src/Handover.Cli` (commands), `tests/Handover.Tests` (xUnit),
+`data/cases/` (synthetic cases with `notes.txt` and `expected.json`), `docs/` (reports and work log).
+
+## Results
+
+See [docs/evals/m5-summary-2026-12-12.md](docs/evals/m5-summary-2026-12-12.md) for all results and the
+failure analysis.
+
+- Offline baseline: 13 of 13 cases pass the checks.
+- Live gated run after M7 (gpt-4o-mini, 3 runs per case): 31 of 39 runs passed on 12 Dec 2026, 0 fallbacks.
+  Before M7 the same setup passed 39 of 39. The failures are routine-activity lines (cases 01, 03, 07).
+  Report: `docs/evals/eval-llm-gated-2026-12-12.md`. Earlier run on 11 Dec 2026 passed 37 of 39, with 3 fallbacks.
+- 64 unit tests pass, build has 0 warnings with `-warnaserror`.
+
+The eval checks are lenient. They do not prove clinical quality.
+
+## Privacy
+
+- Case data is synthetic and stored in `data/cases/`.
+- The API key is read from the `OPENAI_API_KEY` environment variable. It is never stored in the repository,
+  logs or reports. Live runs send the synthetic notes to OpenAI.
+- The offline mode sends nothing outside the machine.
+
+## Before go-live (not done)
+
+- Clinician review of every threshold, lexicon and required-content item in `config/` and `data/cases/`.
+  All of them are illustrative.
+- Required-content check, partly done. Discussion, decision, escalation and referral lines are gated (M7).
+  Routine activity content (for example "mobilised to chair", "walked corridor", "dizziness on standing") is
+  not gated and was missing in 8 of 39 live runs after M7. Decide whether to gate it or accept the limit.
+- Medication placement check for therapy events like oxygen. Today this relies on the medication lexicon
+  and may miss a misplaced event.
+- More live runs and a larger case set before any claim about reliability.
+- Review of the lexicons for over-triggering (for example "warfarin" and "repeat").
+- Security review of the key handling. The key was pasted into a chat during development and must be rotated.
+- Governance: who owns the prompt, the thresholds and the eval reports.
+
+## Hours
+
+The work log records about 3 hours 45 minutes of agent build time across M0 to M6 (per-milestone estimates). Wall-clock
+time, including review, is not recorded.
+
+# ShiftHandover
+

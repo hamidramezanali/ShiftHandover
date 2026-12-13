@@ -240,3 +240,28 @@ routine activity content is not gated and the M7 live run regressed to 31 of 39.
 - No live AI calls. Word-only quantities and AI clinical/numeric associations remain
   outside the guarantee. Source preservation does not assert clinical truth.
 - Tools: code inspection, scripted edits, .NET tests, console run and offline eval.
+
+
+## Reflection on the recorded work
+
+AI helped scaffold the C# code, synthetic cases, tests and documentation quickly.
+The user needed a slower, incremental code walkthrough to make that work understandable.
+AI initially implemented abnormal-only value checks despite the intended all-values
+policy; the user caught the mismatch and the implementation was replaced with
+deterministic preservation of every digit-containing source note. Passing timestamp
+checks were also shown not to establish correct meaning. With another three hours,
+the priority would be targeted meaning/omission evaluation and a fresh live run,
+not more UI or providers. These are observations about the recorded work, not a
+claim of manual authorship or an unrecorded human test.
+
+## Submission documentation review — 13 Dec 2026 (time not measured)
+
+- Re-read the original case DOCX and compared Task 2 and delivery requirements.
+- Updated README scope/limitations, current versus historical evidence, failure-demo
+  command and before-go-live AI Gateway/timeout/data-handling notes.
+- Added docs/demo-checklist.md with requirement mapping, 20-minute presentation route,
+  no-live-coding clarification and outstanding backup screenshot/recording.
+- Added the reflection above. Kept the existing time estimate unchanged at the user's
+  request; no additional hours invented. Later work remains unmeasured.
+- Documentation-only change. Verified referenced files/test names and README links;
+  no fresh build, tests or paid model calls needed. No email, publication or commit.

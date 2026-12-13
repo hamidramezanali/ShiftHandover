@@ -7,9 +7,9 @@ public class SmokeTests
     [Fact]
     public void CliRunsAndPrintsUsage()
     {
-        var cliProject = Path.Combine(RepoPaths.Root, "src", "Handover.Cli", "Handover.Cli.csproj");
+        var cliAssembly = typeof(Handover.Cli.LlmSettings).Assembly.Location;
 
-        var startInfo = new ProcessStartInfo("dotnet", $"run --no-launch-profile --project \"{cliProject}\"")
+        var startInfo = new ProcessStartInfo("dotnet", $"\"{cliAssembly}\"")
         {
             RedirectStandardOutput = true,
             UseShellExecute = false,

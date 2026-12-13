@@ -175,3 +175,28 @@ routine activity content is not gated and the M7 live run regressed to 31 of 39.
   64 passed, no compiler warnings. Offline eval: 13/13; dated report in docs/evals/.
 - No live AI calls. Tools: code inspection, scripted edits, .NET build/tests/evaluation.
   Time not measured. Existing clinical/verifier limitations remain.
+
+## Provider switching — 13 Dec 2026 (time not measured)
+
+- User requested configurable providers with a small future extension point.
+- Added LlmSettings and LlmProviderFactory in the CLI. Registered OpenAI and local
+  Ollama through the existing OpenAI-compatible SDK and IChatClient boundary.
+  No packages added/upgraded and no models installed. Core summary/gate unchanged.
+- Settings support provider, model and endpoint overrides; existing OpenAI settings
+  retained. Ollama uses a placeholder key, not OPENAI_API_KEY. Unknown providers,
+  missing keys and malformed endpoints are rejected with configuration messages.
+- summarize retains rule-based fallback; eval accepts local providers without an
+  OpenAI key and rejects invalid configuration before starting the case loop.
+- New tests cover defaults/legacy settings, Ollama without a key, overrides,
+  unknown provider, missing key, invalid endpoints and mock future registration.
+- Initial build exposed a captured-primary-constructor warning in the added Reason
+  property; corrected to use the property. Debug DLL copies were locked by the
+  user's Visual Studio session. No process killed; verified using Release instead.
+- Smoke test now executes the built referenced CLI DLL, avoiding a nested Debug
+  rebuild and ignoring local launch settings.
+- Verification: dotnet test Handover.sln -c Release -warnaserror --nologo:
+  74 passed, zero warnings. Offline eval 13/13; dated report in docs/evals/.
+- No live OpenAI/Ollama calls. Client construction and mock tests do not establish
+  local model quality or JSON-schema support for any specific installed model.
+- Tools: official documentation review, scripted edits, .NET tests and offline eval.
+  README and PLAN updated; no manual review claimed.

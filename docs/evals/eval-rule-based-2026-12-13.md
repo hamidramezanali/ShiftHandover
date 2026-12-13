@@ -1,6 +1,6 @@
 # Eval report: rule-based
 
-- Run date: 2026-12-13 19:26
+- Run date: 2026-12-13 19:35
 - Mode: offline, deterministic
 - Checks are mechanical (section headings, flagged values kept in Status, required and forbidden text). They are not a clinical review.
 - Result: 13 of 13 cases passed all checks

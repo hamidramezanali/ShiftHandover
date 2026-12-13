@@ -48,7 +48,7 @@ milestone against its gate, and records the result in files, not in chat.
 | Live provider | OpenAI via environment variables: `OPENAI_API_KEY` (key), `OPENAI_MODEL` (model, default `gpt-4o-mini`) | No secrets in source, chat or logs. Model is configurable without code changes. Check current API docs at M4. |
 | Output contract | Structured output (JSON schema) from the LLM, parsed into `HandoverSummary` | Makes the verifier checks possible. Prose is also rendered for the reader. |
 | Prompt | Versioned file `prompts/handover.v1.md`, referenced in the report | Prompt changes are visible and comparable. |
-| Local Qwen/Ollama | Backlog, not in scope | Optional in the case; adds time. Can reuse `IChatClient` later. |
+| Local Qwen/Ollama | User requested provider switching on 13 Dec 2026. Registered alongside OpenAI through IChatClient. | Local OpenAI-compatible endpoint; no new dependencies or installation. |
 | Packages | `Microsoft.Extensions.AI.Abstractions` 11.1.0, `Microsoft.Extensions.AI.OpenAI` 11.1.0 (prerelease), `OpenAI` 2.15.0. Checked 12 Dec 2026 with `dotnet list package --outdated` (NuGet feed). Test packages (coverlet, Test.Sdk, xunit.runner.visualstudio) have newer majors and were not upgraded. | Pinned, reviewed versions. Upgrading the test packages is a separate task. |
 | Digit rule | Replaced by threshold flags from `ValueExtractor` (`config/clinical-terms.json`). A note goes to Status on a flagged reading, an abnormal word, or an alarm term. Unclassified notes still fall back to Status. | Closes the M2 review note on digit over-triggering. Non-threshold numeric abnormals now rely on keywords; this is a known limit. |
 | Fix-round rules (M4) | One retry with verifier feedback. Word-boundary lexicons with negation dropped. Full-timestamp stamps (date-only stamps fixed 12 Dec 2026). Structured output parsed from `response.Text` with System.Text.Json. | Makes the verifier checks possible and keeps retries bounded. |
@@ -93,7 +93,7 @@ Total target: about 160 minutes.
 
 ## Backlog (only if time remains)
 
-- Qwen via Ollama behind the same `IChatClient`.
+- Live evaluation of local Qwen/Ollama (provider wiring implemented; no model run yet).
 - FHIR-like input structure.
 - Simple debug view of verifier decisions.
 
@@ -119,3 +119,23 @@ All keyword lists now live in config/clinical-terms.json: summaryRules contains
 abnormalTerms, changeTerms, medicationTerms and openActionPatterns. Existing shared
 verifier groups are unchanged. This is a configuration refactor, not a classification
 or safety-policy change. Verified: 64 tests pass and offline eval 13/13.
+
+
+## Provider switching — 13 Dec 2026
+
+User-authorized extension: LLM_PROVIDER selects openai (default) or ollama;
+LLM_MODEL overrides provider model defaults. LlmSettings reads configuration,
+LlmProviderFactory registers client builders and owns their lifetime. Future
+providers can register another IChatClient builder. Existing OPENAI_MODEL and
+OPENAI_API_KEY behavior retained. Offline remains the default without --llm.
+eval --llm now uses the same provider selection and does not require an OpenAI
+key when using Ollama. Core prompt, verification and retry policy unchanged.
+
+Official documentation checked 13 Dec 2026:
+- https://docs.ollama.com/api/openai-compatibility (local /v1/ endpoint, placeholder key, structured output).
+- https://github.com/openai/openai-dotnet (OpenAIClientOptions.Endpoint for compatible endpoints).
+Retained .NET 10 and existing pinned OpenAI 2.15.0 / Microsoft.Extensions.AI.OpenAI
+11.1.0; no package upgrades or installs. Visual Studio Debug outputs were locked;
+verification uses Release on the installed .NET 10 SDK. No IDE upgrade performed.
+74 tests pass with warnings treated as errors, including 10 new provider cases.
+Tests are mocks/client construction only, not live OpenAI or Qwen evaluation.

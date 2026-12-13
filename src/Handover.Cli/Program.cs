@@ -1,6 +1,5 @@
 using Handover.Core;
-using Microsoft.Extensions.AI;
-using OpenAI;
+using Handover.Cli;
 
 const string Usage = """
     Usage:
@@ -8,7 +7,8 @@ const string Usage = """
       dotnet run --project src\Handover.Cli -- eval
       dotnet run --project src\Handover.Cli -- eval --llm
     
-    --llm uses OpenAI (key from OPENAI_API_KEY, model from OPENAI_MODEL, default gpt-4o-mini).
+    --llm uses LLM_PROVIDER (openai by default, or ollama). LLM_MODEL overrides the model.
+    OpenAI needs OPENAI_API_KEY. Ollama defaults to localhost:11434/v1/ and qwen3:8b.
     A draft that fails the verifier gets one retry with the verifier's complaints.
     If it still fails, or there is no key, the rule-based summary is used and the reason is printed.
     eval --llm runs every case three times through the gate and writes docs\evals\eval-llm-gated-<date>.md.
@@ -58,7 +58,8 @@ static async Task<int> SummarizeAsync(string caseFolder, bool useLlm)
 
     var root = FindRepoRoot();
     var prompt = await File.ReadAllTextAsync(Path.Combine(root, "prompts", "handover.v1.md"));
-    var primary = CreateLlmSummarizer(prompt);
+    using var providers = new LlmProviderFactory();
+    var primary = CreateLlmSummarizer(prompt, providers);
     var outcome = await new GatedSummarizer(primary, fallback).SummarizeAsync(notes);
 
     Console.Error.WriteLine($"Source: {outcome.Source} (attempts: {outcome.Attempts})");
@@ -71,17 +72,18 @@ static async Task<int> SummarizeAsync(string caseFolder, bool useLlm)
     return 0;
 }
 
-static IHandoverSummarizer CreateLlmSummarizer(string prompt)
+static IHandoverSummarizer CreateLlmSummarizer(string prompt, LlmProviderFactory providers)
 {
-    var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
-    var model = Environment.GetEnvironmentVariable("OPENAI_MODEL") ?? "gpt-4o-mini";
-    if (string.IsNullOrWhiteSpace(apiKey))
+    var settings = LlmSettings.FromEnvironment();
+    try
     {
-        return new UnavailableSummarizer("OPENAI_API_KEY is not set");
+        var client = providers.CreateClient(settings);
+        return new LlmSummarizer(client, prompt, $"llm:{settings.Provider}/{settings.Model}");
     }
-
-    var chatClient = new OpenAIClient(apiKey).GetChatClient(model).AsIChatClient();
-    return new LlmSummarizer(chatClient, prompt, $"llm:{model}");
+    catch (InvalidOperationException ex)
+    {
+        return new UnavailableSummarizer(ex.Message);
+    }
 }
 
 static async Task<int> EvalAsync()
@@ -105,17 +107,18 @@ static async Task<int> EvalAsync()
 
 static async Task<int> EvalLlmAsync()
 {
-    if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("OPENAI_API_KEY")))
-    {
-        Console.Error.WriteLine("OPENAI_API_KEY is not set. eval --llm needs it.");
-        return 1;
-    }
-
     const int runsPerCase = 3;
     var root = FindRepoRoot();
     var cases = EvalRunner.LoadCases(Path.Combine(root, "data", "cases"));
     var prompt = await File.ReadAllTextAsync(Path.Combine(root, "prompts", "handover.v1.md"));
-    var primary = CreateLlmSummarizer(prompt);
+    using var providers = new LlmProviderFactory();
+    var primary = CreateLlmSummarizer(prompt, providers);
+    if (primary is UnavailableSummarizer unavailable)
+    {
+        Console.Error.WriteLine(unavailable.Reason);
+        return 1;
+    }
+
     var gate = new GatedSummarizer(primary, new RuleBasedSummarizer());
 
     var results = new List<CaseResult>();

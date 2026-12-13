@@ -7,7 +7,8 @@ namespace Handover.Core;
 public sealed class UnavailableSummarizer(string reason) : IHandoverSummarizer
 {
     public string Name => "llm";
+    public string Reason { get; } = reason;
 
     public Task<HandoverSummary> SummarizeAsync(IReadOnlyList<ShiftNote> notes, CancellationToken cancellationToken = default) =>
-        throw new InvalidOperationException(reason);
+        throw new InvalidOperationException(Reason);
 }

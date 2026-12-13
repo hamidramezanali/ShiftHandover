@@ -18,23 +18,65 @@ dotnet run --project src\Handover.Cli -- summarize data\cases\02-simple-bp-high
 dotnet run --project src\Handover.Cli -- eval
 ```
 
-Live LLM mode (optional, needs an OpenAI key):
+LLM mode uses the selected provider. Existing OpenAI settings still work; OpenAI is
+the default when `LLM_PROVIDER` is unset. Keep your key in `OPENAI_API_KEY`.
 
 ```powershell
-$env:OPENAI_API_KEY = "<your key>"          # or set it as a user environment variable
+$env:LLM_PROVIDER = "openai"
+$env:LLM_MODEL = "gpt-4o-mini"
+dotnet run --project src\Handover.Cli -- summarize data\cases\02-simple-bp-high --llm
+```
+
+For local Ollama/Qwen, start your separately installed Ollama server and choose a model
+already available there. This app does not install Ollama or download models.
+
+```powershell
+$env:LLM_PROVIDER = "ollama"
+$env:LLM_MODEL = "qwen3:8b" # Replace with your installed model name.
 dotnet run --project src\Handover.Cli -- summarize data\cases\02-simple-bp-high --llm
 dotnet run --project src\Handover.Cli -- eval --llm
 ```
 
-`OPENAI_MODEL` sets the model (default `gpt-4o-mini`). Without a key, `--llm` reports why and uses the
-offline baseline.
+| Setting | Purpose |
+| --- | --- |
+| `LLM_PROVIDER` | `openai` (default) or `ollama`; names are case insensitive |
+| `LLM_MODEL` | Model override for the selected provider |
+| `OPENAI_MODEL` | OpenAI model when `LLM_MODEL` is unset; default `gpt-4o-mini` |
+| `OLLAMA_MODEL` | Ollama model when `LLM_MODEL` is unset; default `qwen3:8b` |
+| `OPENAI_API_KEY` | Required for OpenAI; never sent to Ollama |
+| `LLM_ENDPOINT` | Optional OpenAI-compatible base URL, including `/v1/` |
+| `OLLAMA_ENDPOINT` | Used for Ollama when `LLM_ENDPOINT` is unset; default `http://localhost:11434/v1/` |
+
+Set these in your Visual Studio debug profile's environment variables when debugging.
+PowerShell environment settings affect programs launched from that PowerShell session.
+Unset a generic override to use the provider-specific setting again.
+
+`summarize --llm` falls back with a reason if configuration is invalid, a provider
+request fails (except cancellation), or verification rejects both drafts. `eval --llm`
+rejects invalid provider configuration before starting; model/runtime failures are
+reported through its usual gate log. No automatic switch to another online provider occurs.
+
+The selected model/server must support chat and JSON-schema output. Unsupported output
+goes through the same rejection/fallback path. Local-model quality has not been evaluated.
+
+To add another provider, register a function returning `IChatClient` in
+`src/Handover.Cli/LlmProviderFactory.cs`:
+
+```csharp
+Register("another-provider", settings => /* create that SDK's IChatClient adapter */);
+```
+
+Then select that name with `LLM_PROVIDER` and set `LLM_MODEL`. Add provider-specific
+settings/validation as needed; the prompt, summarizer, verifier and gate do not change.
+The factory owns and disposes created clients. See `LlmProviderTests` for a working
+mock registration, not a real provider call.
 
 ## Design
 
 - **Offline baseline first.** `RuleBasedSummarizer` copies timestamped note lines into the four sections.
   It runs with no key and is the fallback for every failure.
 - **One AI boundary.** `LlmSummarizer` uses `Microsoft.Extensions.AI` `IChatClient`. `Handover.Core` does not
-  reference OpenAI. The OpenAI client is wired only in `Handover.Cli`.
+  reference OpenAI. Provider clients are wired only in `Handover.Cli/LlmProviderFactory.cs`.
 - **Versioned prompt.** `prompts/handover.v1.md`.
 - **Deterministic gate.** `HandoverVerifier` checks each draft against the notes: abnormal values, alarms,
   medication events and pending items must appear with their timestamp in the right section, and no
@@ -57,7 +99,7 @@ failure analysis.
 - Live gated run after M7 (gpt-4o-mini, 3 runs per case): 31 of 39 runs passed on 12 Dec 2026, 0 fallbacks.
   Before M7 the same setup passed 39 of 39. The failures are routine-activity lines (cases 01, 03, 07).
   Report: `docs/evals/eval-llm-gated-2026-12-12.md`. Earlier run on 11 Dec 2026 passed 37 of 39, with 3 fallbacks.
-- 64 unit tests pass, build has 0 warnings with `-warnaserror`.
+- 74 unit tests pass, build has 0 warnings with `-warnaserror`.
 
 The eval checks are lenient. They do not prove clinical quality.
 
@@ -65,7 +107,8 @@ The eval checks are lenient. They do not prove clinical quality.
 
 - Case data is synthetic and stored in `data/cases/`.
 - The API key is read from the `OPENAI_API_KEY` environment variable. It is never stored in the repository,
-  logs or reports. Live runs send the synthetic notes to OpenAI.
+  logs or reports. LLM runs send synthetic notes to the selected endpoint. Local Ollama
+  uses localhost by default; changing the endpoint changes where notes are sent.
 - The offline mode sends nothing outside the machine.
 
 ## Before go-live (not done)

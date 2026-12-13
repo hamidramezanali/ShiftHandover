@@ -9,7 +9,7 @@ public class SmokeTests
     {
         var cliProject = Path.Combine(RepoPaths.Root, "src", "Handover.Cli", "Handover.Cli.csproj");
 
-        var startInfo = new ProcessStartInfo("dotnet", $"run --project \"{cliProject}\"")
+        var startInfo = new ProcessStartInfo("dotnet", $"run --no-launch-profile --project \"{cliProject}\"")
         {
             RedirectStandardOutput = true,
             UseShellExecute = false,

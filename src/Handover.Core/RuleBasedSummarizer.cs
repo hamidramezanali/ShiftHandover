@@ -1,5 +1,3 @@
-using System.Text.RegularExpressions;
-
 namespace Handover.Core;
 
 /// <summary>
@@ -12,25 +10,11 @@ public sealed partial class RuleBasedSummarizer : IHandoverSummarizer
 {
     public string Name => "rule-based";
 
-    private static readonly Regex AbnormalWords = WordStart(
-        "nephrotox", "melaena", "bleed", "bright red", "drowsy", "dizz", "pale", "clammy",
-        "suspected", "falling", "rising", "alarm", "high", "low", "decline", "hypo", "sepsis");
-
-    private static readonly Regex ChangeWords = WordStart(
-        "started", "held", "stopped", "increased", "reduced", "changed", "new", "transfusion");
-
-    private static readonly Regex MedicationWords = WordStart(
-        "given", "administered", "mg", "insulin", "antibiotic", "fluids", "nebulis", "oxygen",
-        "enoxaparin", "warfarin", "amlodipine", "paracetamol", "ibuprofen", "gentamicin",
-        "clarithromycin", "spironolactone", "dose");
-
-    // "review(?!ed)" keeps a completed review ("reviewed") out of Open actions.
-    private static readonly Regex OpenWords = WordStart(
-        "review(?!ed)", "to check", "to be", "pending", "ordered", "requested", "asked", "called",
-        "discussed", "awaiting", "reviewing", "repeat", "to follow");
-
     public Task<HandoverSummary> SummarizeAsync(IReadOnlyList<ShiftNote> notes, CancellationToken cancellationToken = default)
     {
+        var terms = ClinicalTerms.Default;
+        var rules = terms.SummaryRules;
+
         var status = new List<string>();
         var changes = new List<string>();
         var medication = new List<string>();
@@ -42,12 +26,12 @@ public sealed partial class RuleBasedSummarizer : IHandoverSummarizer
             var text = note.Text;
             var isLatest = i == notes.Count - 1;
 
-            var isChange = ChangeWords.IsMatch(text) || ClinicalTerms.Default.DiscussionTerms.IsMatch(text);
-            var isMedication = MedicationWords.IsMatch(text) || ClinicalTerms.Default.MedicationEvent.IsMatch(text);
-            var isOpen = OpenWords.IsMatch(text) || ClinicalTerms.Default.PendingTerms.IsMatch(text);
+            var isChange = rules.ChangeTerms.IsMatch(text) || terms.DiscussionTerms.IsMatch(text);
+            var isMedication = rules.MedicationTerms.IsMatch(text) || terms.MedicationEvent.IsMatch(text);
+            var isOpen = rules.OpenActionPatterns.IsMatch(text) || terms.PendingTerms.IsMatch(text);
             var isAbnormal = ValueExtractor.Extract([note]).Any(r => r.Flag != ValueFlag.Normal)
-                || AbnormalWords.IsMatch(text)
-                || ClinicalTerms.Default.AlarmTerms.IsMatch(text);
+                || rules.AbnormalTerms.IsMatch(text)
+                || terms.AlarmTerms.IsMatch(text);
 
             if (isChange)
             {
@@ -75,6 +59,4 @@ public sealed partial class RuleBasedSummarizer : IHandoverSummarizer
         return Task.FromResult(summary);
     }
 
-    private static Regex WordStart(params string[] patterns) =>
-        new(@"\b(" + string.Join("|", patterns) + ")", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 }

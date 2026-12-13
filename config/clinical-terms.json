@@ -33,5 +33,70 @@
   ],
   "therapyTerms": [
     "oxygen", "venturi", "infusion", "nebulised", "nebulisation"
-  ]
+  ],
+  "summaryRules": {
+    "abnormalTerms": [
+      "nephrotox",
+      "melaena",
+      "bleed",
+      "bright red",
+      "drowsy",
+      "dizz",
+      "pale",
+      "clammy",
+      "suspected",
+      "falling",
+      "rising",
+      "alarm",
+      "high",
+      "low",
+      "decline",
+      "hypo",
+      "sepsis"
+    ],
+    "changeTerms": [
+      "started",
+      "held",
+      "stopped",
+      "increased",
+      "reduced",
+      "changed",
+      "new",
+      "transfusion"
+    ],
+    "medicationTerms": [
+      "given",
+      "administered",
+      "mg",
+      "insulin",
+      "antibiotic",
+      "fluids",
+      "nebulis",
+      "oxygen",
+      "enoxaparin",
+      "warfarin",
+      "amlodipine",
+      "paracetamol",
+      "ibuprofen",
+      "gentamicin",
+      "clarithromycin",
+      "spironolactone",
+      "dose"
+    ],
+    "openActionPatterns": [
+      "review(?!ed)",
+      "to check",
+      "to be",
+      "pending",
+      "ordered",
+      "requested",
+      "asked",
+      "called",
+      "discussed",
+      "awaiting",
+      "reviewing",
+      "repeat",
+      "to follow"
+    ]
+  }
 }

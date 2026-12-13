@@ -112,3 +112,10 @@ Add comments here. The agent reads them at the start of each milestone.
   re-running with the discussion prompt line reverted to test whether it is the cause, or adding a check
   for routine activity content.
 
+
+## Walkthrough maintenance — 13 Dec 2026
+
+All keyword lists now live in config/clinical-terms.json: summaryRules contains
+abnormalTerms, changeTerms, medicationTerms and openActionPatterns. Existing shared
+verifier groups are unchanged. This is a configuration refactor, not a classification
+or safety-policy change. Verified: 64 tests pass and offline eval 13/13.

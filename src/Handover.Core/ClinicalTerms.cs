@@ -15,7 +15,8 @@ public sealed record ClinicalTerms(
     Regex AlarmTerms,
     Regex PendingTerms,
     Regex MedicationEvent,
-    Regex DiscussionTerms)
+    Regex DiscussionTerms,
+    SummaryClassificationRules SummaryRules)
 {
     private const string ResourceName = "clinical-terms.json";
 
@@ -44,7 +45,14 @@ public sealed record ClinicalTerms(
             WordStart(file.AlarmTerms),
             WordStart(file.PendingTerms),
             WordStart(file.MedicationVerbs.Concat(file.TherapyTerms)),
-            WordStart(file.DiscussionTerms));
+            WordStart(file.DiscussionTerms),
+            new SummaryClassificationRules(
+                WordStart(file.SummaryRules.AbnormalTerms),
+                WordStart(file.SummaryRules.ChangeTerms),
+                WordStart(file.SummaryRules.MedicationTerms),
+                // Patterns support the negative lookahead that excludes "reviewed".
+                new Regex(@"\b(" + string.Join("|", file.SummaryRules.OpenActionPatterns) + ")",
+                    RegexOptions.IgnoreCase | RegexOptions.Compiled)));
     }
 
     private static Regex WordStart(IEnumerable<string> words) =>
@@ -57,7 +65,21 @@ public sealed record ClinicalTerms(
         List<string> PendingTerms,
         List<string> DiscussionTerms,
         List<string> MedicationVerbs,
-        List<string> TherapyTerms);
+        List<string> TherapyTerms,
+        SummaryRuleConfig SummaryRules);
+
+    public sealed record SummaryRuleConfig(
+        List<string> AbnormalTerms,
+        List<string> ChangeTerms,
+        List<string> MedicationTerms,
+        List<string> OpenActionPatterns);
 
     public sealed record ThresholdConfig(string Analyte, string Pattern, double? Low, double? High);
 }
+
+/// <summary>Keyword matches used only to classify the offline summary.</summary>
+public sealed record SummaryClassificationRules(
+    Regex AbnormalTerms,
+    Regex ChangeTerms,
+    Regex MedicationTerms,
+    Regex OpenActionPatterns);

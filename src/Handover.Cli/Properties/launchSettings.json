@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Handover.Cli": {
+      "commandName": "Project",
+      "commandLineArgs": "summarize \"C:\\Users\\HAMRAM\\source\\repos\\shift-handover\\data\\cases\\02-simple-bp-high\" --llm"
+    }
+  }
+}

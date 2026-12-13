@@ -161,3 +161,17 @@ Open at close (recorded in the M5 summary and the README): thresholds and lexico
 relies on the lexicon; the key was pasted in chat and must be rotated. The M4 required-content item is closed by M7, but
 routine activity content is not gated and the M7 live run regressed to 31 of 39.
 
+
+## Walkthrough refactor — central keyword configuration (13 Dec 2026)
+
+- User requested all classification words in one file, grouped by purpose.
+- Moved the four hardcoded keyword groups from RuleBasedSummarizer.cs to
+  config/clinical-terms.json under summaryRules. Shared verifier terms and
+  measurement thresholds remain in that same file. ClinicalTerms loads the groups;
+  the summarizer only applies them. Existing prefix and review(?!ed) matching retained.
+- Fixed the CLI smoke test to use --no-launch-profile so local Visual Studio
+  arguments do not change the test's no-arguments scenario. Debugger settings untouched.
+- Verification: dotnet test Handover.sln -p:TargetFramework=net10.0 -warnaserror:
+  64 passed, no compiler warnings. Offline eval: 13/13; dated report in docs/evals/.
+- No live AI calls. Tools: code inspection, scripted edits, .NET build/tests/evaluation.
+  Time not measured. Existing clinical/verifier limitations remain.

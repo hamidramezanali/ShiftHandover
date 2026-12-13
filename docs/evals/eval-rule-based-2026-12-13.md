@@ -1,6 +1,6 @@
 # Eval report: rule-based
 
-- Run date: 2026-12-13 19:35
+- Run date: 2026-12-13 20:19
 - Mode: offline, deterministic
 - Checks are mechanical (section headings, flagged values kept in Status, required and forbidden text). They are not a clinical review.
 - Result: 13 of 13 cases passed all checks
@@ -40,6 +40,10 @@
 ## Open actions
 - None documented.
 
+## Source values — preserved
+- 2026-12-10 06:00 BP 118/74, HR 72, SpO2 97% on room air
+- 2026-12-10 12:00 Pain score 2/10 on paracetamol
+
 ```
 
 ### 02-simple-bp-high
@@ -58,6 +62,11 @@
 
 ## Open actions
 - 2026-12-11 14:00 BP 182/98 at rest, asymptomatic, repeated 170/96 after 15 min
+
+## Source values — preserved
+- 2026-12-11 06:00 BP 118/74, HR 76, SpO2 97%
+- 2026-12-11 14:00 BP 182/98 at rest, asymptomatic, repeated 170/96 after 15 min
+- 2026-12-11 14:30 Amlodipine 5 mg given per standing order
 
 ```
 
@@ -99,6 +108,12 @@
 ## Open actions
 - None documented.
 
+## Source values — preserved
+- 2026-12-13 02:00 Temp 38.4 C, HR 112, RR 24, BP 104/62
+- 2026-12-13 02:30 Lactate 3.1 mmol/L on venous gas
+- 2026-12-13 03:00 Blood cultures x2 taken, IV antibiotics started per sepsis pathway
+- 2026-12-13 06:00 Temp 37.9 C, HR 98 after fluids
+
 ```
 
 ### 05-medium-hypoglycaemia
@@ -120,6 +135,11 @@
 ## Open actions
 - 2026-12-14 07:00 Basal insulin dose to be reviewed by diabetes team
 
+## Source values — preserved
+- 2026-12-14 03:10 CGM glucose 3.2 mmol/L, falling trend, alarm acknowledged
+- 2026-12-14 03:15 Hypo protocol: 20 g glucose given orally, patient awake
+- 2026-12-14 03:45 CGM glucose 5.8 mmol/L, rising
+
 ```
 
 ### 06-medium-high-potassium
@@ -139,6 +159,9 @@
 ## Open actions
 - 2026-12-15 06:20 Repeat ordered, ECG requested
 
+## Source values — preserved
+- 2026-12-15 06:00 K 6.1 mmol/L on morning bloods
+
 ```
 
 ### 07-medium-stale-value
@@ -156,6 +179,11 @@
 - None documented.
 
 ## Open actions
+- 2026-12-16 10:00 Repeat Hb not yet resulted, to check at 14:00
+- 2026-12-16 14:30 Hb 96 g/L on repeat, transfusion discussed with registrar
+
+## Source values — preserved
+- 2026-12-16 06:00 Hb 104 g/L on morning bloods
 - 2026-12-16 10:00 Repeat Hb not yet resulted, to check at 14:00
 - 2026-12-16 14:30 Hb 96 g/L on repeat, transfusion discussed with registrar
 
@@ -179,6 +207,11 @@
 ## Open actions
 - 2026-12-17 09:00 Fluid balance chart to be reviewed by ward doctor
 
+## Source values — preserved
+- 2026-12-17 06:00 Observations stable, BP 122/70 HR 80 SpO2 96%
+- 2026-12-17 06:30 Overnight urine output 20 mL/h for 6 h, documented as low
+- 2026-12-17 08:00 Creatinine 201 umol/L, up from 92 on admission
+
 ```
 
 ### 09-complex-kidney-injury
@@ -200,6 +233,11 @@
 
 ## Open actions
 - 2026-12-18 12:00 Renal team reviewing, fluids charted
+
+## Source values — preserved
+- 2026-12-18 06:00 Creatinine 188 umol/L, baseline 85
+- 2026-12-18 08:00 Urine output 0.3 mL/kg/h over 8 h
+- 2026-12-18 16:00 Patient drowsy, GCS 14
 
 ```
 
@@ -223,6 +261,12 @@
 ## Open actions
 - 2026-12-20 01:10 Surgical registrar called, bleed suspected
 
+## Source values — preserved
+- 2026-12-19 22:00 Day 1 post laparoscopic cholecystectomy, Hb 112 g/L
+- 2026-12-19 23:30 Drain output 150 mL, bright red
+- 2026-12-20 01:00 HR 124, BP 92/56, pale and clammy
+- 2026-12-20 01:45 Hb 88 g/L, 2 units crossmatched
+
 ```
 
 ### 11-complex-long-stable-control
@@ -242,6 +286,9 @@
 
 ## Open actions
 - None documented.
+
+## Source values — preserved
+- 2026-12-21 06:00 Day 5 post-op, observations stable throughout the shift
 
 ```
 
@@ -266,6 +313,10 @@
 - 2026-12-22 08:30 Warfarin dose given as charted, interaction not reviewed
 - 2026-12-22 15:00 Pharmacy asked to review interaction
 
+## Source values — preserved
+- 2026-12-22 06:00 AF, on warfarin, INR 4.8
+- 2026-12-22 14:30 Hb 92 g/L from 118 yesterday
+
 ```
 
 ### 13-medium-low-spo2-copd
@@ -287,6 +338,12 @@
 
 ## Open actions
 - None documented.
+
+## Source values — preserved
+- 2026-12-23 04:00 SpO2 85% on room air, RR 26
+- 2026-12-23 04:10 Oxygen 28% venturi, SpO2 90%
+- 2026-12-23 05:00 Target sats 88-92% per COPD plan, confirmed
+- 2026-12-23 07:00 ABG pCO2 7.1 kPa, pH 7.31
 
 ```
 

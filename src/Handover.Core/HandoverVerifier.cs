@@ -5,6 +5,7 @@ namespace Handover.Core;
 
 public enum VerificationIssueKind
 {
+    ChangedSourceValues,
     DroppedAbnormalReading,
     DroppedAlarm,
     DroppedMedicationEvent,
@@ -21,11 +22,10 @@ public sealed record VerificationResult(IReadOnlyList<VerificationIssue> Issues)
 }
 
 /// <summary>
-/// Deterministic check of a draft summary against its source notes. It works on
-/// timestamps, so it still works when a summarizer paraphrases the text. It checks
-/// that the source material is present in the right section. It does not judge
-/// clinical meaning. The alarm, pending, and medication lexicons come from
-/// config/clinical-terms.json.
+/// Checks that the protected source-values block exactly matches every original
+/// note containing digits. No clinical threshold decides what is preserved.
+/// AI narrative is also checked for required section timestamps and invented numbers.
+/// Clinical meaning is not verified; lexicons come from config/clinical-terms.json.
 /// </summary>
 public static class HandoverVerifier
 {
@@ -39,6 +39,11 @@ public static class HandoverVerifier
     public static VerificationResult Verify(HandoverSummary summary, IReadOnlyList<ShiftNote> notes)
     {
         var issues = new List<VerificationIssue>();
+        var sourceValues = SourceValuePreserver.Extract(notes);
+        if (!summary.SourceValues.SequenceEqual(sourceValues, StringComparer.Ordinal))
+            issues.Add(new VerificationIssue(VerificationIssueKind.ChangedSourceValues,
+                "Source values must contain every original numeric note unchanged, in source order."));
+
         var status = summary.Status;
         var medication = summary.MedicationGiven;
         var openActions = summary.OpenActions;

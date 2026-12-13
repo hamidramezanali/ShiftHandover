@@ -200,3 +200,43 @@ routine activity content is not gated and the M7 live run regressed to 31 of 39.
   local model quality or JSON-schema support for any specific installed model.
 - Tools: official documentation review, scripted edits, .NET tests and offline eval.
   README and PLAN updated; no manual review claimed.
+
+
+## Abnormal reading verification — 13 Dec 2026 (time not measured)
+
+- User requested actual value preservation with a small, explainable change.
+- Added 14 regression cases in AbnormalValuePreservationTests. First ran the
+  timestamp-only false-pass case against the old verifier: failed as expected
+  because it accepted 'Patient comfortable' without the abnormal BP.
+- Replaced the abnormal timestamp-membership check with same-line timestamp plus
+  exact matched reading text. Label, full BP pair, and matched units are retained.
+  No new classes/dependencies in production; one small helper and prompt wording.
+- Initial boundary expression rejected sentence-ending punctuation in a positive
+  test. Corrected it to allow a full stop while rejecting numeric continuations.
+- Gate tests use a mock client to show correction on attempt 2 or rule-based
+  fallback after two bad drafts. No real model behavior claimed.
+- Verified: dotnet test Handover.sln -c Release -warnaserror --nologo:
+  88 passed, zero warnings. Offline eval 13/13; dated report refreshed.
+- Documented limits and walkthrough breakpoint lines. Tools: code inspection,
+  scripted edits, .NET tests and offline evaluation. No live AI calls.
+
+
+## Correction: preserve all numeric source notes — 13 Dec 2026 (time not measured)
+
+- The preceding abnormal-only implementation misunderstood the user's requested
+  policy. It was superseded, not presented as the final solution.
+- Added SourceValuePreserver (digit check on note.Text, copy full note.Display),
+  SourceValues on HandoverSummary, and a marked source block in Render.
+- Attach source values in accepted AI, rejected/unavailable provider fallback,
+  and direct offline paths. AI does not construct this block.
+- Verifier now compares the block exactly with all numeric source notes, preserving
+  order, duplicates, labels, units, context and timestamps. Removed the narrow
+  exact-abnormal-only helper. Existing AI narrative timestamp/number checks remain.
+- Replaced the narrow uncommitted regression tests with 17 source-protection tests
+  covering normal, abnormal, unknown and repeated readings; doses; timestamp-only
+  notes; corrupted blocks; offline and mocked accepted/rejected/unavailable AI paths.
+- Verified: 91 tests pass, no compiler warnings, using Release with -warnaserror.
+  Offline eval 13/13. Ran the BP console example and confirmed the visible source block.
+- No live AI calls. Word-only quantities and AI clinical/numeric associations remain
+  outside the guarantee. Source preservation does not assert clinical truth.
+- Tools: code inspection, scripted edits, .NET tests, console run and offline eval.

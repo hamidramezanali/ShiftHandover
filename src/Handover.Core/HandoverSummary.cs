@@ -8,6 +8,9 @@ public sealed record HandoverSummary(
     IReadOnlyList<string> MedicationGiven,
     IReadOnlyList<string> OpenActions)
 {
+    // Assigned by application code from original notes, never deserialized from AI.
+    public IReadOnlyList<string> SourceValues { get; init; } = [];
+
     public string Render()
     {
         var builder = new StringBuilder();
@@ -15,6 +18,8 @@ public sealed record HandoverSummary(
         AppendSection(builder, "Changes", Changes);
         AppendSection(builder, "Medication given", MedicationGiven);
         AppendSection(builder, "Open actions", OpenActions);
+        if (SourceValues.Count > 0)
+            AppendSection(builder, "Source values — preserved", SourceValues);
         return builder.ToString();
     }
 

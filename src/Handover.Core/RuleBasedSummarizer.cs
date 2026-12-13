@@ -3,8 +3,8 @@ namespace Handover.Core;
 /// <summary>
 /// Offline baseline. Keyword rules decide the sections. A note can appear in
 /// more than one section. Any note with a threshold-flagged value or an alarm word
-/// also goes to Status, so abnormal values are never dropped. Discussions and
-/// decisions go to Changes.
+/// also goes to Status. Discussions and decisions go to Changes. Independently,
+/// every numeric source note is copied into the protected source-values block.
 /// </summary>
 public sealed partial class RuleBasedSummarizer : IHandoverSummarizer
 {
@@ -56,7 +56,7 @@ public sealed partial class RuleBasedSummarizer : IHandoverSummarizer
         }
 
         var summary = new HandoverSummary(status, changes, medication, open);
-        return Task.FromResult(summary);
+        return Task.FromResult(SourceValuePreserver.Attach(summary, notes));
     }
 
 }

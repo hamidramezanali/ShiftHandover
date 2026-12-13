@@ -78,10 +78,18 @@ mock registration, not a real provider call.
 - **One AI boundary.** `LlmSummarizer` uses `Microsoft.Extensions.AI` `IChatClient`. `Handover.Core` does not
   reference OpenAI. Provider clients are wired only in `Handover.Cli/LlmProviderFactory.cs`.
 - **Versioned prompt.** `prompts/handover.v1.md`.
-- **Deterministic gate.** `HandoverVerifier` checks each draft against the notes: abnormal values, alarms,
-  medication events and pending items must appear with their timestamp in the right section, and no
-  number may be invented. A rejected draft gets one retry with the verifier's complaints. If it still fails,
-  the offline baseline is shown and the reason is printed.
+- **Protect all numeric source notes.** `SourceValuePreserver` selects every note whose
+  text contains a digit (not its timestamp) and copies the full timestamped note unchanged.
+  The final output marks these as **Source values — preserved**, following the four summary
+  sections. Normal readings, doses, unlabelled repeat values and unknown formats all remain.
+  Thresholds do not control this protection. The block is assigned by C#, never by AI, on
+  accepted AI, fallback and direct offline paths. The verifier compares it exactly against
+  the original numeric notes, including order and duplicates.
+- **Deterministic gate.** AI narrative still receives the existing required section timestamp
+  checks and invented-number check, with one correction retry before rule-based fallback.
+  The former abnormal-only exact-reading check has been superseded by the protected block.
+  Preserving source values does not validate AI clinical meaning or numerical associations.
+  Values written entirely in words are not selected by this simple digit-based rule.
 - **Config in one file.** Thresholds and clinical lexicons are in
   [config/clinical-terms.json](config/clinical-terms.json), embedded in `Handover.Core`.
 - **Evals.** `eval` runs the 13 cases offline. `eval --llm` runs each case three times through the gate.
@@ -99,7 +107,7 @@ failure analysis.
 - Live gated run after M7 (gpt-4o-mini, 3 runs per case): 31 of 39 runs passed on 12 Dec 2026, 0 fallbacks.
   Before M7 the same setup passed 39 of 39. The failures are routine-activity lines (cases 01, 03, 07).
   Report: `docs/evals/eval-llm-gated-2026-12-12.md`. Earlier run on 11 Dec 2026 passed 37 of 39, with 3 fallbacks.
-- 74 unit tests pass, build has 0 warnings with `-warnaserror`.
+- 91 unit tests pass, build has 0 warnings with `-warnaserror`.
 
 The eval checks are lenient. They do not prove clinical quality.
 

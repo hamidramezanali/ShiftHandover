@@ -139,3 +139,29 @@ Retained .NET 10 and existing pinned OpenAI 2.15.0 / Microsoft.Extensions.AI.Ope
 verification uses Release on the installed .NET 10 SDK. No IDE upgrade performed.
 74 tests pass with warnings treated as errors, including 10 new provider cases.
 Tests are mocks/client construction only, not live OpenAI or Qwen evaluation.
+
+
+## Preserve all numeric source notes — 13 Dec 2026
+
+User correction: the intended policy protects ALL numeric source notes, not only
+readings detected as abnormal. The earlier narrow exact-reading fix was superseded.
+SourceValuePreserver selects note.Text.Any(char.IsDigit) and copies note.Display
+unchanged. Timestamps alone do not trigger preservation. Normal readings, doses,
+unlabelled repeat values and unfamiliar formats are included with full context.
+
+HandoverSummary.SourceValues is assigned only by application code. The AI gate
+attaches it before verification and on fallback; RuleBasedSummarizer attaches it
+for direct offline use. Render appends a marked source block after the four AI
+sections. HandoverVerifier requires exact equality with the expected numeric notes,
+including order/duplicates. Existing AI section-timestamp and invented-number checks
+remain; the narrower exact-abnormal-reading helper has been removed.
+
+Limits: numbers written only in words are not captured. The presence of original
+facts does not establish truth or prevent every incorrect AI narrative interpretation.
+The fallback receives the source block deterministically; the full narrative verifier
+is still not rerun on fallback. No thresholds, packages or providers changed.
+
+Verified: 91 tests pass, zero compiler warnings (Release, -warnaserror);
+offline eval 13/13. Console example shows normal BP, repeated 170/96 and dose 5 mg
+in the marked source block. Mock accepted/rejected/unavailable provider paths tested.
+No live model calls. See docs/evals/verifier-value-preservation-2026-12-13.md.

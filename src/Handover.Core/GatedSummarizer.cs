@@ -25,6 +25,7 @@ public sealed class GatedSummarizer(IHandoverSummarizer primary, IHandoverSummar
                 var draft = feedback.Count > 0 && primary is IRetryableSummarizer retryable
                     ? await retryable.SummarizeWithFeedbackAsync(notes, feedback, cancellationToken)
                     : await primary.SummarizeAsync(notes, cancellationToken);
+                draft = SourceValuePreserver.Attach(draft, notes);
                 var verification = HandoverVerifier.Verify(draft, notes);
                 if (verification.Passed)
                 {
@@ -49,7 +50,8 @@ public sealed class GatedSummarizer(IHandoverSummarizer primary, IHandoverSummar
             }
         }
 
-        var fallbackSummary = await fallback.SummarizeAsync(notes, cancellationToken);
+        var fallbackSummary = SourceValuePreserver.Attach(
+            await fallback.SummarizeAsync(notes, cancellationToken), notes);
         return new SummaryOutcome(fallbackSummary, fallback.Name, reason, attempts);
     }
 }
